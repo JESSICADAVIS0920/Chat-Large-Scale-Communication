@@ -276,6 +276,7 @@ export function useLink({
 export type LinkProps = Omit<BaseLinkProps, 'disableMismatchWarning'> &
   Omit<ButtonProps, 'onPress' | 'disabled'> & {
     overridePresentation?: boolean
+    ref?: React.Ref<typeof Link>
   }
 
 /**
@@ -295,6 +296,7 @@ export function Link({
   download,
   shouldProxy,
   overridePresentation,
+  ref,
   ...rest
 }: LinkProps) {
   const {href, isExternal, onPress, onLongPress} = useLink({
@@ -309,6 +311,7 @@ export function Link({
 
   return (
     <Button
+      ref={ref}
       {...rest}
       style={[a.justify_start, rest.style]}
       role="link"
